@@ -1,13 +1,11 @@
 # BloodConnect  
 Problem statement:  
 During medical emergencies, finding a suitable blood donor quickly can be difficult. Patients and their families may struggle to locate donors with the required blood group, while willing donors may not be aware of nearby blood requirements. Traditional methods of contacting people individually can be time-consuming and inefficient.  
+
 Approach/Explanation:  
-The project follows a full-stack web development approach using HTML, CSS, JavaScript, Node.js, and Express.js.
-
-The frontend is developed using HTML for page structure, CSS for styling, and JavaScript for user interactions and dynamic content. It provides separate pages for donor registration, donor searching, blood requests, and emergency request management.
-
-The backend is developed using Node.js and Express.js. It provides REST APIs that handle donor information and blood requests. The frontend communicates with these APIs to submit and retrieve data.
-
+The project follows a full-stack web development approach using HTML, CSS, JavaScript, Node.js, and Express.js.  
+The frontend is developed using HTML for page structure, CSS for styling, and JavaScript for user interactions and dynamic content. It provides separate pages for donor registration, donor searching, blood requests, and emergency request management.  
+The backend is developed using Node.js and Express.js. It provides REST APIs that handle donor information and blood requests. The frontend communicates with these APIs to submit and retrieve data.  
 The main modules of the application are:
 1. Donor Registration: Allows willing donors to enter their personal and blood group details.
 2. Donor Management: Displays registered donors and allows users to search based on blood group and location.
@@ -15,6 +13,7 @@ The main modules of the application are:
 4. Emergency Requests: Displays active blood requests and provides options to find donors or submit a new request.
 5. Request Status Management: Can allow users to mark a request as fulfilled once blood has been found.
 The current prototype uses JavaScript arrays on the backend for temporary data storage. MongoDB can be integrated in a future phase to provide persistent data storage.
+
 User Instructions:  
 1. Open the CONNECT homepage.
 2. Select the donor registration option to register as a blood donor.
