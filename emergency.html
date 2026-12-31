@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency | CONNECT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header id="header">
+        <div id="logo">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.NyjjPh-0yuea8uhg-VOVxwHaHa?r=0&pid=Api&P=0&h=180"
+                 alt="CONNECT logo">
+            <h1 id="firsth1">CONNECT</h1>
+            <h2>Quickly connect with blood donors during emergencies.</h2>
+        </div>
+
+        <div id="nav-content">
+            <nav>
+                <a href="index.html">HOME</a>
+                <a href="donors.html">DONORS</a>
+                <a class="active" href="emergency.html">EMERGENCY</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <h1 class="page-title">Emergency Blood Requests</h1>
+
+        <p class="page-description">
+            Connect with donors during urgent blood requirements.
+        </p>
+
+        <section class="emergency-banner">
+
+            <h2>Need Blood Urgently?</h2>
+
+            <p>
+                Create a blood request or search for
+                registered donors.
+            </p>
+
+            <a class="btn" href="request.html">
+                CREATE REQUEST
+            </a>
+
+            <a class="btn secondary-btn" href="donors.html">
+                FIND DONORS
+            </a>
+
+        </section>
+
+        <h2 class="section-title">Active Blood Requests</h2>
+
+        <div id="requestList">
+            <p class="empty-message">Loading requests...</p>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>CONNECT - Donate Blood. Save Lives.</p>
+        <p>&copy; 2026 CONNECT</p>
+    </footer>
+
+    <script>
+
+        const requestList =
+            document.getElementById("requestList");
+
+        function displayRequests(requests) {
+
+            requestList.innerHTML = "";
+
+            const activeRequests = requests.filter(
+                request => request.status === "Active"
+            );
+
+            if (activeRequests.length === 0) {
+
+                requestList.innerHTML =
+                    '<p class="empty-message">No active requests.</p>';
+
+                return;
+
+            }
+
+            activeRequests.forEach(request => {
+
+                const card = document.createElement("div");
+                card.className = "request-card";
+
+                const heading = document.createElement("h3");
+                heading.textContent = "Blood Required";
+
+                const badge = document.createElement("span");
+                badge.className = "blood-badge";
+                badge.textContent = request.bloodGroup;
+
+                const quantity = document.createElement("p");
+                quantity.textContent =
+                    "Quantity: " + request.quantity + " unit(s)";
+
+                const hospital = document.createElement("p");
+                hospital.textContent =
+                    "Hospital: " + request.hospital;
+
+                const location = document.createElement("p");
+                location.textContent =
+                    "Location: " + request.location;
+
+                const date = document.createElement("p");
+
+                const parsedDate = new Date(request.requiredDate);
+
+                date.textContent = "Required: " +
+                    (isNaN(parsedDate.getTime())
+                        ? request.requiredDate
+                        : parsedDate.toLocaleString());
+
+                const contact = document.createElement("p");
+                contact.textContent =
+                    "Contact: " + request.contact;
+
+                const status = document.createElement("p");
+                status.textContent =
+                    "Status: " + request.status;
+
+                card.append(
+                    heading,
+                    badge,
+                    quantity,
+                    hospital,
+                    location,
+                    date,
+                    contact,
+                    status
+                );
+
+                requestList.appendChild(card);
+
+            });
+        }
+
+        async function loadRequests() {
+
+            try {
+
+                const response = await fetch("/emer-req");
+
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(data.message);
+                }
+
+                displayRequests(data.Requests);
+
+            } catch (error) {
+
+                requestList.textContent =
+                    "Unable to load emergency requests.";
+
+            }
+        }
+
+        loadRequests();
+
+    </script>
+
+</body>
+</html>
