@@ -39,25 +39,68 @@ const donors = [
 let nextDonorId = 5;
 let nextRequestId = 2;
 
+const compatibility = {
+    "A+": ["A+", "A-", "O+", "O-"],
+    "A-": ["A-", "O-"],
+    "B+": ["B+", "B-", "O+", "O-"],
+    "B-": ["B-", "O-"],
+    "AB+": [
+        "A+", "A-", "B+", "B-",
+        "AB+", "AB-", "O+", "O-"
+    ],
+    "AB-": ["A-", "B-", "AB-", "O-"],
+    "O+": ["O+", "O-"],
+    "O-": ["O-"]
+};
+
 app.get("/donors", (req, res) => {
-    const { bloodGroup, location } = req.query;
-    let filteredDonors = donors;
+
+    const { bloodGroup, location, mode } = req.query;
+
+    let filteredDonors = [...donors];
 
     if (bloodGroup) {
-        filteredDonors = filteredDonors.filter(
-            donor => donor.bloodGroup === bloodGroup
-        );
+
+        if (
+            mode === "compatible" &&
+            compatibility[bloodGroup]
+        ) {
+
+            const allowedGroups =
+                compatibility[bloodGroup];
+
+            filteredDonors = filteredDonors.filter(
+                donor =>
+                    allowedGroups.includes(
+                        donor.bloodGroup
+                    )
+            );
+
+        } else {
+
+            filteredDonors = filteredDonors.filter(
+                donor =>
+                    donor.bloodGroup === bloodGroup
+            );
+
+        }
     }
 
     if (location) {
+
         filteredDonors = filteredDonors.filter(
-            donor => donor.location
-                .toLowerCase()
-                .includes(location.toLowerCase())
+            donor =>
+                donor.location
+                    .toLowerCase()
+                    .includes(location.toLowerCase())
         );
     }
+
     res.status(200).json({
-        message: "Donor data retrieved successfully",filteredDonors
+
+        message: "Donor data retrieved successfully",
+        filteredDonors
+
     });
 
 });
@@ -227,6 +270,35 @@ app.put("/emer-req/:id", (req, res) => {
 
 });
 
+app.get("/stats", (req, res) => {
+
+    const activeRequests = Requests.filter(
+        request => request.status === "Active"
+    ).length;
+
+    const fulfilledRequests = Requests.filter(
+        request => request.status === "Fulfilled"
+    ).length;
+
+    const locations = new Set(
+        donors.map(
+            donor => donor.location.toLowerCase()
+        )
+    );
+
+    res.json({
+
+        totalDonors: donors.length,
+
+        activeRequests: activeRequests,
+
+        fulfilledRequests: fulfilledRequests,
+
+        totalLocations: locations.size
+
+    });
+
+});
 app.listen(PORT, () => {
 
     console.log(
