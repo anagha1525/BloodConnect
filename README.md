@@ -1,4 +1,5 @@
-# BloodConnect  
+<img width="1917" height="1038" alt="Screenshot 2027-01-01 092939" src="https://github.com/user-attachments/assets/50e14576-168a-494f-b17e-07070c12e18d" />
+ 
 Problem statement:  
 During medical emergencies, finding a suitable blood donor quickly can be difficult. Patients and their families may struggle to locate donors with the required blood group, while willing donors may not be aware of nearby blood requirements.CONNECT is a full stack web application which provides a common platform where donors can register, users can search for donors, and hospitals or individuals can submit emergency blood requests. The system aims to simplify communication, improve accessibility to donor information, and reduce the time spent searching for potential donors.  
 
@@ -28,3 +29,9 @@ User Instructions:
 4) Once blood has been found, use the Mark as Fulfilled option to close the request, if implemented.
 
 Screenshots:
+<img width="1917" height="1038" alt="Screenshot 2027-01-01 092939" src="https://github.com/user-attachments/assets/50e14576-168a-494f-b17e-07070c12e18d" /> 
+<img width="1917" height="1033" alt="Screenshot 2027-01-01 093001" src="https://github.com/user-attachments/assets/52003835-edea-4806-8e95-b47b768d1155" />
+<img width="1917" height="1033" alt="Screenshot 2027-01-01 093030" src="https://github.com/user-attachments/assets/175b9993-14aa-4e88-8c95-d011cb5caa6a" />
+<img width="1915" height="1035" alt="Screenshot 2027-01-01 093112" src="https://github.com/user-attachments/assets/359d1c52-600b-4f18-84e4-39221245754b" />
+<img width="1917" height="1026" alt="Screenshot 2027-01-01 093130" src="https://github.com/user-attachments/assets/75c138b6-ca8c-4eb1-a3a7-1a13a4e77728" />
+<img width="1917" height="1041" alt="Screenshot 2027-01-01 093152" src="https://github.com/user-attachments/assets/d1deca5e-9125-4b83-b8c5-20b2d9e03572" />
