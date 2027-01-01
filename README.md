@@ -1,5 +1,4 @@
-<img width="1917" height="1038" alt="Screenshot 2027-01-01 092939" src="https://github.com/user-attachments/assets/50e14576-168a-494f-b17e-07070c12e18d" />
- 
+# BloodConnect
 Problem statement:  
 During medical emergencies, finding a suitable blood donor quickly can be difficult. Patients and their families may struggle to locate donors with the required blood group, while willing donors may not be aware of nearby blood requirements.CONNECT is a full stack web application which provides a common platform where donors can register, users can search for donors, and hospitals or individuals can submit emergency blood requests. The system aims to simplify communication, improve accessibility to donor information, and reduce the time spent searching for potential donors.  
 
