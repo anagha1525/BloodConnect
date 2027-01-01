@@ -11,8 +11,6 @@ The main modules of the application are:
 2. Donor Management: Displays registered donors and allows users to search based on blood group and location.
 3. Blood Request: Allows users to submit details regarding required blood, hospital, and location.
 4. Emergency Requests: Displays active blood requests and provides options to find donors or submit a new request.
-5. Request Status Management: Can allow users to mark a request as fulfilled once blood has been found.
-The current prototype uses JavaScript arrays on the backend for temporary data storage. MongoDB can be integrated in a future phase to provide persistent data storage.
 
 User Instructions:  
 1. Open the CONNECT homepage.
@@ -25,7 +23,6 @@ User Instructions:
 1) Enter the required blood group, hospital details, location, and other necessary information.
 2) Open the Emergency page to view active blood requests.
 3) Use the Find Donors option to search for potential donors.
-4) Once blood has been found, use the Mark as Fulfilled option to close the request, if implemented.
 
 Screenshots:
 <img width="1917" height="1038" alt="Screenshot 2027-01-01 092939" src="https://github.com/user-attachments/assets/50e14576-168a-494f-b17e-07070c12e18d" /> 
